@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://co83k3ek1ppx0"]
+
+[ext_resource type="Script" uid="uid://cdq4lf4gxck0q" path="res://Main/menu.gd" id="1_dnbd8"]
+[ext_resource type="Texture2D" uid="uid://bxvq6yfqf418q" path="res://Tutorial/1.png" id="3_6rp3y"]
+[ext_resource type="Texture2D" uid="uid://c5476pjqi5gp5" path="res://Tutorial/2.png" id="4_fpckd"]
+[ext_resource type="Texture2D" uid="uid://dlwu2tmd7qc0h" path="res://Tutorial/3.png" id="5_lbnxe"]
+[ext_resource type="Texture2D" uid="uid://c8vmwlejfwenh" path="res://Tutorial/4.png" id="6_mvm5m"]
+
+[node name="Menu" type="Control" unique_id=728407061]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dnbd8")
+
+[node name="TextureRect" type="ColorRect" parent="." unique_id=1491454604]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=90769820]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2" unique_id=493213796]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer" unique_id=436168824]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "WayMaker"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer2/VBoxContainer" unique_id=94608462]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Ready to save the last AI from the world destruction"
+
+[node name="Button" type="Button" parent="MarginContainer2" unique_id=1219242353]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 40
+text = "  START  "
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=793916105]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Loading" type="Label" parent="MarginContainer" unique_id=1314334493]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 40
+text = "Loading..."
+
+[node name="TabContainer" type="TabContainer" parent="MarginContainer" unique_id=1853923929]
+visible = false
+layout_mode = 2
+current_tab = 0
+
+[node name="States" type="Control" parent="MarginContainer/TabContainer" unique_id=1910821680]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="States" type="TextureRect" parent="MarginContainer/TabContainer/States" unique_id=1678488706]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_6rp3y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="MarginContainer/TabContainer/States" unique_id=1655276357]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "  NEXT  "
+
+[node name="Modes" type="Control" parent="MarginContainer/TabContainer" unique_id=1285209988]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Modes" type="TextureRect" parent="MarginContainer/TabContainer/Modes" unique_id=1559184261]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_fpckd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button2" type="Button" parent="MarginContainer/TabContainer/Modes" unique_id=1201942045]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -63.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "  NEXT  "
+
+[node name="Control" type="Control" parent="MarginContainer/TabContainer" unique_id=1614093693]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Control" type="TextureRect" parent="MarginContainer/TabContainer/Control" unique_id=1994377530]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_lbnxe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button3" type="Button" parent="MarginContainer/TabContainer/Control" unique_id=1278526584]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -63.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "  NEXT  "
+
+[node name="Stamina" type="Control" parent="MarginContainer/TabContainer" unique_id=1625444142]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="Stamina" type="TextureRect" parent="MarginContainer/TabContainer/Stamina" unique_id=1073042644]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_mvm5m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Start" type="Button" parent="MarginContainer/TabContainer/Stamina" unique_id=1738526351]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -63.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "START"
+
+[node name="Label" type="Label" parent="." unique_id=1147181280]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[connection signal="pressed" from="MarginContainer2/Button" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="MarginContainer/TabContainer/States/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MarginContainer/TabContainer/Modes/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="MarginContainer/TabContainer/Control/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="MarginContainer/TabContainer/Stamina/Start" to="." method="_on_start_pressed"]

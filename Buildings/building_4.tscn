@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ca45evn22oohw"]
+
+[ext_resource type="ArrayMesh" uid="uid://w1wum6xqic0e" path="res://Models/Buildings/building-e.glb" id="1_30fu4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_30fu4"]
+size = Vector3(1.6400001, 0.893, 1.0078915)
+
+[node name="Building3" type="StaticBody3D" unique_id=2039747262]
+
+[node name="BuildingE" type="MeshInstance3D" parent="." unique_id=1898798868]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = ExtResource("1_30fu4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=551990791]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 5.9604645e-07, 4.465, 1.1920929e-06)
+shape = SubResource("BoxShape3D_30fu4")

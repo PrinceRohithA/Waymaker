@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cratduv8k53dt"]
+
+[ext_resource type="Script" uid="uid://qusp8lowva5j" path="res://Main/Scripts/safe_area.gd" id="1_moitq"]
+[ext_resource type="Shader" uid="uid://c6qtkbx2vcp8r" path="res://Main/Scripts/road.gdshader" id="2_moitq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_37rrm"]
+render_priority = 0
+shader = ExtResource("2_moitq")
+shader_parameter/asphalt_color = Color(0.15, 0.15, 0.15, 1)
+shader_parameter/line_color = Color(0.85, 0.85, 0.85, 1)
+shader_parameter/line_width = 0.4
+shader_parameter/is_dashed = true
+shader_parameter/dash_length = 3.0
+shader_parameter/dash_gap = 3.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(10, 8, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rvchm"]
+size = Vector3(10, 8, 1)
+
+[node name="SafeArea" type="Node3D" unique_id=1638053952]
+script = ExtResource("1_moitq")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=573664998]
+material_override = SubResource("ShaderMaterial_37rrm")
+use_collision = true
+size = Vector3(10, 1, 40)
+
+[node name="TimeSlowStart" type="Area3D" parent="." unique_id=2124319269]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TimeSlowStart" unique_id=131319413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 7.730385)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="TimeSlowStop" type="Area3D" parent="." unique_id=138698113]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TimeSlowStop" unique_id=1816490275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 16.215174)
+shape = SubResource("BoxShape3D_rvchm")
+
+[connection signal="body_entered" from="TimeSlowStart" to="." method="_on_time_slow_start_body_entered"]
+[connection signal="body_entered" from="TimeSlowStop" to="." method="_on_time_slow_stop_body_entered"]

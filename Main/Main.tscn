@@ -1,0 +1,411 @@
+[gd_scene format=3 uid="uid://c7h13o8uwskyo"]
+
+[ext_resource type="Script" uid="uid://btmvkjj6h7cdl" path="res://Main/Scripts/main.gd" id="1_bor5n"]
+[ext_resource type="Script" uid="uid://latvc25wn88i" path="res://Main/Scripts/object_manipulator.gd" id="1_hh5pf"]
+[ext_resource type="PackedScene" uid="uid://dnlsb1rsf757x" path="res://Encounters/Encounter_1.tscn" id="1_lxy7q"]
+[ext_resource type="PackedScene" uid="uid://dm1xed4u1efg3" path="res://Buildings/building_1.tscn" id="2_6yo1i"]
+[ext_resource type="PackedScene" uid="uid://cratduv8k53dt" path="res://Main/safe_area.tscn" id="2_amygn"]
+[ext_resource type="PackedScene" uid="uid://d20fa1nm777qo" path="res://Buildings/building_2.tscn" id="3_lrfe7"]
+[ext_resource type="PackedScene" uid="uid://daytuxufpggmp" path="res://Main/ai.tscn" id="3_ps1la"]
+[ext_resource type="PackedScene" uid="uid://wr7jfhfpsjdk" path="res://Encounters/Encounter_3.tscn" id="4_bor5n"]
+[ext_resource type="PackedScene" uid="uid://du7qgucjykmn6" path="res://Buildings/building_3.tscn" id="4_r2ac1"]
+[ext_resource type="PackedScene" uid="uid://ca45evn22oohw" path="res://Buildings/building_4.tscn" id="5_4npy4"]
+[ext_resource type="Script" uid="uid://b6rslm7d18dep" path="res://Main/Scripts/UI.gd" id="5_6aewd"]
+[ext_resource type="PackedScene" uid="uid://dimsbyrrkyhwp" path="res://Main/safe_area_building.tscn" id="5_lrfe7"]
+[ext_resource type="PackedScene" uid="uid://cawl27r7wmofr" path="res://Buildings/building_5.tscn" id="6_2l7hp"]
+[ext_resource type="Shader" uid="uid://c774tsuu7ce16" path="res://Main/Scripts/black_white_shader.gdshader" id="6_u2i7p"]
+[ext_resource type="PackedScene" uid="uid://cqv01k2s6u154" path="res://Buildings/building_6.tscn" id="7_p4pbn"]
+[ext_resource type="PackedScene" uid="uid://bnuss7iutxf7a" path="res://Buildings/building_7.tscn" id="8_dr2ar"]
+[ext_resource type="Texture2D" uid="uid://c315jcfdhbwvw" path="res://Icons/icons8-tab-key-50.png" id="8_h5g1y"]
+[ext_resource type="Script" uid="uid://ci55tg6hi0m5i" path="res://Main/Scripts/PathManager.gd" id="8_qg80j"]
+[ext_resource type="Texture2D" uid="uid://dpo8bj6nm4r08" path="res://Icons/mouse-left-click.svg" id="8_wltqy"]
+[ext_resource type="Texture2D" uid="uid://de25lr82at1vi" path="res://Icons/icons8-e-key-50.png" id="9_kmnsd"]
+[ext_resource type="PackedScene" uid="uid://xk20h8bkjyok" path="res://Buildings/building_8.tscn" id="9_oqc0w"]
+[ext_resource type="PackedScene" uid="uid://cdp11vqiyu412" path="res://Buildings/building_9.tscn" id="10_5tndj"]
+[ext_resource type="Texture2D" uid="uid://ccvimtqeql1af" path="res://Icons/icons8-q-key-50.png" id="10_h5g1y"]
+[ext_resource type="PackedScene" uid="uid://datjcvl5fcc3r" path="res://Buildings/building_10.tscn" id="11_efctk"]
+[ext_resource type="Shader" uid="uid://b2n4ovfrqbv70" path="res://Main/whitebutton.gdshader" id="12_d3r6l"]
+[ext_resource type="Texture2D" uid="uid://c7vhwh0lcjkwc" path="res://Icons/mouse-right-click.svg" id="16_r2ac1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6yo1i"]
+
+[sub_resource type="Sky" id="Sky_qd626"]
+sky_material = SubResource("ProceduralSkyMaterial_6yo1i")
+
+[sub_resource type="Environment" id="Environment_h5g1y"]
+background_mode = 1
+sky = SubResource("Sky_qd626")
+fog_enabled = true
+fog_mode = 1
+fog_density = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6aewd"]
+shader = ExtResource("6_u2i7p")
+shader_parameter/walk_color = Color(0, 0.75, 1, 1)
+shader_parameter/jump_color = Color(0.196, 0.804, 0.196, 1)
+shader_parameter/tolerance = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aoptg"]
+shader = ExtResource("12_d3r6l")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j4nmm"]
+shader = ExtResource("12_d3r6l")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ggtbl"]
+shader = ExtResource("12_d3r6l")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rii6w"]
+shader = ExtResource("12_d3r6l")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fayjp"]
+shader = ExtResource("12_d3r6l")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j2iu7"]
+shader = ExtResource("12_d3r6l")
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_qg80j"]
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_g4v7s"]
+
+[node name="Main" type="Node3D" unique_id=1640384311]
+script = ExtResource("1_bor5n")
+building_scenes = Array[PackedScene]([ExtResource("2_6yo1i"), ExtResource("3_lrfe7"), ExtResource("4_r2ac1"), ExtResource("5_4npy4"), ExtResource("6_2l7hp"), ExtResource("7_p4pbn"), ExtResource("8_dr2ar"), ExtResource("9_oqc0w"), ExtResource("10_5tndj"), ExtResource("11_efctk")])
+building_platform_scene = ExtResource("5_lrfe7")
+building_margin = 2.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=746026242]
+environment = SubResource("Environment_h5g1y")
+
+[node name="AI" parent="." unique_id=337100832 instance=ExtResource("3_ps1la")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3730102, 2.057)
+ground_speed = 10.0
+air_speed = 2.0
+jump_force = 7.0
+normal_rotation = Vector3(-60, -180, 0)
+
+[node name="Encounters" type="Node3D" parent="." unique_id=1803097910]
+
+[node name="Encounter_1" parent="Encounters" unique_id=1228988738 instance=ExtResource("1_lxy7q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 41)
+
+[node name="Encounter_3" parent="Encounters" unique_id=1218683621 instance=ExtResource("4_bor5n")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 44)
+
+[node name="SafeAreas" type="Node3D" parent="." unique_id=437117989]
+
+[node name="SafeArea" parent="SafeAreas" unique_id=1638053952 instance=ExtResource("2_amygn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.5)
+
+[node name="SafeArea2" parent="SafeAreas" unique_id=933521719 instance=ExtResource("2_amygn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 65)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1320941518]
+script = ExtResource("5_6aewd")
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=1808347379]
+visible = false
+material = SubResource("ShaderMaterial_6aewd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=59581231]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Control" type="Control" parent="UI/MarginContainer" unique_id=190402902]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MarginContainer/Control" unique_id=982244589]
+layout_mode = 0
+offset_right = 243.0
+offset_bottom = 40.0
+
+[node name="Mode" type="Label" parent="UI/MarginContainer/Control/HBoxContainer" unique_id=767528433]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+text = "Mode: Manipulation"
+
+[node name="TextureRect" type="TextureRect" parent="UI/MarginContainer/Control/HBoxContainer" unique_id=1817994781]
+material = SubResource("ShaderMaterial_aoptg")
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("8_h5g1y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MarginContainer/Control" unique_id=1971317984]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -108.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Score" type="Label" parent="UI/MarginContainer/Control/VBoxContainer" unique_id=1957908254]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+text = "Score: 90"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Stamina" type="Label" parent="UI/MarginContainer/Control/VBoxContainer" unique_id=2023269517]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+text = "Stamina: 90"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI/MarginContainer/Control" unique_id=1715479466]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="UI/MarginContainer/Control/VBoxContainer2" unique_id=1905108832]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+text = "Manipulation"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MarginContainer/Control/VBoxContainer2" unique_id=2019391909]
+layout_mode = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="UI/MarginContainer/Control/VBoxContainer2/HBoxContainer" unique_id=2025270998]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+text = "Move"
+
+[node name="TextureRect" type="TextureRect" parent="UI/MarginContainer/Control/VBoxContainer2/HBoxContainer" unique_id=1656983643]
+material = SubResource("ShaderMaterial_j4nmm")
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("8_wltqy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label3" type="Label" parent="UI/MarginContainer/Control/VBoxContainer2/HBoxContainer" unique_id=200317569]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "(Drag)"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/MarginContainer/Control/VBoxContainer2" unique_id=1763376582]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="UI/MarginContainer/Control/VBoxContainer2/HBoxContainer2" unique_id=1075913134]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+text = "Rotate"
+
+[node name="TextureRect" type="TextureRect" parent="UI/MarginContainer/Control/VBoxContainer2/HBoxContainer2" unique_id=671260646]
+material = SubResource("ShaderMaterial_ggtbl")
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("9_kmnsd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="UI/MarginContainer/Control/VBoxContainer2/HBoxContainer2" unique_id=1097370377]
+material = SubResource("ShaderMaterial_rii6w")
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("10_h5g1y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="UI/MarginContainer/Control/VBoxContainer2" unique_id=1393214689]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="UI/MarginContainer/Control/VBoxContainer2/HBoxContainer3" unique_id=515444395]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Time"
+
+[node name="TextureRect" type="TextureRect" parent="UI/MarginContainer/Control/VBoxContainer2/HBoxContainer3" unique_id=1338096576]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("9_kmnsd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="UI/MarginContainer/Control/VBoxContainer2/HBoxContainer3" unique_id=1280360674]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("10_h5g1y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="UI/MarginContainer/Control" unique_id=1170885074]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -143.0
+offset_right = 188.0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="UI/MarginContainer/Control/VBoxContainer3" unique_id=466307714]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+text = "Path"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/MarginContainer/Control/VBoxContainer3" unique_id=987606671]
+layout_mode = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="UI/MarginContainer/Control/VBoxContainer3/HBoxContainer" unique_id=1447327245]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+text = "Run Path"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UI/MarginContainer/Control/VBoxContainer3/HBoxContainer" unique_id=431709341]
+material = SubResource("ShaderMaterial_fayjp")
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("8_wltqy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label3" type="Label" parent="UI/MarginContainer/Control/VBoxContainer3/HBoxContainer" unique_id=1076078116]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "(Drag)"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/MarginContainer/Control/VBoxContainer3" unique_id=715432260]
+layout_mode = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="UI/MarginContainer/Control/VBoxContainer3/HBoxContainer2" unique_id=1887165750]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+text = "Jump"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UI/MarginContainer/Control/VBoxContainer3/HBoxContainer2" unique_id=1365024147]
+material = SubResource("ShaderMaterial_j2iu7")
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("16_r2ac1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="UI/MarginContainer/Control/VBoxContainer3" unique_id=1081513820]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="Label2" type="Label" parent="UI/MarginContainer/Control/VBoxContainer3/HBoxContainer3" unique_id=112616988]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Time"
+
+[node name="TextureRect" type="TextureRect" parent="UI/MarginContainer/Control/VBoxContainer3/HBoxContainer3" unique_id=1553720520]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("9_kmnsd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="UI/MarginContainer/Control/VBoxContainer3/HBoxContainer3" unique_id=228767162]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("10_h5g1y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NoStamina" type="Label" parent="UI/MarginContainer" unique_id=391799799]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+text = "No Stamina Left"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ObjectManipulator" type="Node3D" parent="." unique_id=2008152928]
+script = ExtResource("1_hh5pf")
+follow_speed = 100.0
+rotate_speed = 600.0
+
+[node name="PathManager" type="Node3D" parent="." unique_id=1832072775]
+script = ExtResource("8_qg80j")
+
+[node name="PathMesh" type="MeshInstance3D" parent="PathManager" unique_id=525850780]
+material_override = SubResource("ORMMaterial3D_qg80j")
+mesh = SubResource("ImmediateMesh_g4v7s")
+
+[node name="Buildings" type="Node3D" parent="." unique_id=250776598]

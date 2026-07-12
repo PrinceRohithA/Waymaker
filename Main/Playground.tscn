@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bwxwplch3wbhe"]
+
+[ext_resource type="Script" uid="uid://btmvkjj6h7cdl" path="res://Main/Scripts/main.gd" id="1_ivv8m"]
+[ext_resource type="PackedScene" uid="uid://daytuxufpggmp" path="res://Main/ai.tscn" id="2_b4yjw"]
+[ext_resource type="PackedScene" uid="uid://dnlsb1rsf757x" path="res://Encounters/Encounter_1.tscn" id="3_7wb7f"]
+[ext_resource type="PackedScene" uid="uid://cd61hcw4ea3tr" path="res://Encounters/Encounter_2.tscn" id="4_skj41"]
+[ext_resource type="PackedScene" uid="uid://cratduv8k53dt" path="res://Main/safe_area.tscn" id="5_dhjam"]
+[ext_resource type="Script" uid="uid://b6rslm7d18dep" path="res://Main/Scripts/UI.gd" id="6_we1af"]
+[ext_resource type="Shader" uid="uid://c774tsuu7ce16" path="res://Main/Scripts/black_white_shader.gdshader" id="7_2jvl7"]
+[ext_resource type="Script" uid="uid://latvc25wn88i" path="res://Main/Scripts/object_manipulator.gd" id="8_mukgc"]
+[ext_resource type="Script" uid="uid://ci55tg6hi0m5i" path="res://Main/Scripts/PathManager.gd" id="9_gjoeq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lxy7q"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_83ytx"]
+sky_material = SubResource("ProceduralSkyMaterial_lxy7q")
+
+[sub_resource type="Environment" id="Environment_amygn"]
+background_mode = 2
+sky = SubResource("Sky_83ytx")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6aewd"]
+shader = ExtResource("7_2jvl7")
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_qg80j"]
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_g4v7s"]
+
+[node name="Main" type="Node3D" unique_id=1640384311]
+script = ExtResource("1_ivv8m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=475528218]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=746026242]
+environment = SubResource("Environment_amygn")
+
+[node name="AI" parent="." unique_id=337100832 instance=ExtResource("2_b4yjw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56157327, -17.427734)
+ground_speed = 10.0
+
+[node name="Encounters" type="Node3D" parent="." unique_id=1803097910]
+
+[node name="Encounter_1" parent="Encounters" unique_id=1228988738 instance=ExtResource("3_7wb7f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 21.5)
+
+[node name="Encounter_2" parent="Encounters" unique_id=850977626 instance=ExtResource("4_skj41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.5)
+
+[node name="SafeAreas" type="Node3D" parent="." unique_id=437117989]
+
+[node name="SafeArea" parent="SafeAreas" unique_id=1638053952 instance=ExtResource("5_dhjam")]
+
+[node name="SafeArea2" parent="SafeAreas" unique_id=933521719 instance=ExtResource("5_dhjam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 46)
+
+[node name="BlackWhite" type="CanvasLayer" parent="." unique_id=1320941518]
+script = ExtResource("6_we1af")
+
+[node name="ColorRect" type="ColorRect" parent="BlackWhite" unique_id=1808347379]
+visible = false
+material = SubResource("ShaderMaterial_6aewd")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ObjectManipulator" type="Node3D" parent="." unique_id=2008152928]
+script = ExtResource("8_mukgc")
+follow_speed = 100.0
+rotate_speed = 600.0
+
+[node name="PathManager" type="Node3D" parent="." unique_id=1832072775]
+script = ExtResource("9_gjoeq")
+
+[node name="PathMesh" type="MeshInstance3D" parent="PathManager" unique_id=525850780]
+material_override = SubResource("ORMMaterial3D_qg80j")
+mesh = SubResource("ImmediateMesh_g4v7s")

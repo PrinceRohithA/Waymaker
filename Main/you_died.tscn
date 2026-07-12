@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://drb3sg428ljwc"]
+
+[ext_resource type="Script" uid="uid://d0getjcej4528" path="res://Main/Scripts/you_died.gd" id="1_fiy5c"]
+
+[node name="Control" type="Control" unique_id=1628262374]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fiy5c")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=969550486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=604816188]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1413953346]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "You Died"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="VBoxContainer" unique_id=128758897]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Score: 1000000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1053585437]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "  Play Again  "
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]

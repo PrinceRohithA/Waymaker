@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dimsbyrrkyhwp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d3r6l"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.21176471, 0.6509804, 0.2, 1)
+
+[node name="SafeArea" type="Node3D" unique_id=1638053952]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=573664998]
+material_override = SubResource("StandardMaterial3D_d3r6l")
+use_collision = true
+size = Vector3(10, 1, 40)

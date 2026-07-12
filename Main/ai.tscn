@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://daytuxufpggmp"]
+
+[ext_resource type="Script" uid="uid://hs0vo8q8xigg" path="res://Main/Scripts/ai.gd" id="1_b4hsu"]
+[ext_resource type="AnimationLibrary" uid="uid://c1oemcnu33hp4" path="res://Models/Animation/fallandland.res" id="2_4pic5"]
+[ext_resource type="PackedScene" uid="uid://dl5wdds1w8x1y" path="res://Main/ai_mesh.tscn" id="2_n5gvv"]
+[ext_resource type="AnimationLibrary" uid="uid://dpxpirivy306y" path="res://Models/Animation/floating.res" id="3_n5gvv"]
+[ext_resource type="AnimationLibrary" uid="uid://cnlbaxyysoeel" path="res://Models/Animation/jump.res" id="4_lyso1"]
+[ext_resource type="AnimationLibrary" uid="uid://bcuv0dhh0nnus" path="res://Models/Animation/run.res" id="5_bdigk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vi1nh"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rc4u6"]
+animation = &"floating/floating"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_03588"]
+animation = &"jump/jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_utuli"]
+animation = &"run/run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mg0ep"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ny50r"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5gnnf"]
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lyso1"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n5gvv"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_gn1nf"]
+states/Start/position = Vector2(194, 100)
+states/floating_floating/node = SubResource("AnimationNodeAnimation_rc4u6")
+states/floating_floating/position = Vector2(689, 71)
+states/jump_jump/node = SubResource("AnimationNodeAnimation_03588")
+states/jump_jump/position = Vector2(468, 12)
+states/run_run/node = SubResource("AnimationNodeAnimation_utuli")
+states/run_run/position = Vector2(361, 128)
+transitions = ["Start", "run_run", SubResource("AnimationNodeStateMachineTransition_mg0ep"), "run_run", "jump_jump", SubResource("AnimationNodeStateMachineTransition_ny50r"), "jump_jump", "floating_floating", SubResource("AnimationNodeStateMachineTransition_5gnnf"), "run_run", "floating_floating", SubResource("AnimationNodeStateMachineTransition_lyso1"), "floating_floating", "run_run", SubResource("AnimationNodeStateMachineTransition_n5gvv")]
+graph_offset = Vector2(-76, -50)
+
+[node name="AI" type="CharacterBody3D" unique_id=1444639761]
+disable_mode = 1
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_b4hsu")
+normal_rotation = Vector3(-45, -180, 0)
+planning_rotation = Vector3(-120, -180, 0)
+
+[node name="Skeleton3D" parent="." unique_id=1483828702 instance=ExtResource("2_n5gvv")]
+bones/0/position = Vector3(-0.0016275193, 0.95686185, -0.030106906)
+bones/0/rotation = Quaternion(0.14565036, 0.04255771, -0.07072022, 0.98588717)
+bones/1/rotation = Quaternion(-0.007591807, -0.084888205, 0.05006616, 0.9951029)
+bones/2/rotation = Quaternion(0.04612659, -0.037205957, 0.003381084, 0.9982368)
+bones/3/rotation = Quaternion(0.059447832, -0.03704759, 0.0013469858, 0.9975428)
+bones/4/rotation = Quaternion(-0.032078203, 0.015520446, 0.013021004, 0.9992801)
+bones/5/rotation = Quaternion(-0.12937127, 0.0772197, 0.058402162, 0.98685837)
+bones/7/rotation = Quaternion(-0.5961184, 0.47991616, -0.41380098, -0.49304384)
+bones/8/rotation = Quaternion(0.4070813, -0.27714413, 0.10043034, 0.86451703)
+bones/9/rotation = Quaternion(-9.2539146e-08, 7.2242564e-08, -0.38298264, 0.9237555)
+bones/10/rotation = Quaternion(0.075858854, 0.03458233, 0.1246823, 0.98868793)
+bones/31/rotation = Quaternion(0.57245404, 0.50016755, -0.43879846, 0.47915015)
+bones/32/rotation = Quaternion(0.34648436, -0.28561154, 0.35944024, 0.8180327)
+bones/33/rotation = Quaternion(-1.0014342e-07, 8.483678e-08, 0.6930789, 0.7208618)
+bones/34/rotation = Quaternion(-0.3450528, -0.19033772, 0.23408343, 0.88877165)
+bones/55/rotation = Quaternion(-0.021638976, 0.6220816, 0.7736979, -0.118059486)
+bones/56/rotation = Quaternion(-0.80811244, 0.0386996, -0.059582796, 0.5847278)
+bones/57/rotation = Quaternion(0.3232131, -0.035560846, -0.14570025, 0.93436617)
+bones/58/rotation = Quaternion(0.3291648, -5.2145424e-08, -1.2915811e-07, 0.9442726)
+bones/60/rotation = Quaternion(0.12913968, -0.0053880005, 0.98969275, -0.06166286)
+bones/61/rotation = Quaternion(-0.17958888, -0.07548792, 0.004522663, 0.98083085)
+bones/62/rotation = Quaternion(0.55400246, 0.0023977777, -0.07484853, 0.8291402)
+bones/63/rotation = Quaternion(0.5314065, 1.0326271e-08, -1.6919378e-07, 0.847117)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2125254772]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.75, 0)
+shape = SubResource("CapsuleShape3D_vi1nh")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=962494352]
+transform = Transform3D(-1, -7.571034e-08, 4.371138e-08, 0, 0.49999994, 0.8660254, -8.742278e-08, 0.8660254, -0.49999994, 0, 1, 0)
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=2059298272]
+transform = Transform3D(1, 0, 0, 0, 0.85899454, -0.51198494, 0, 0.51198494, 0.85899454, 0, -0.55929255, -0.333354)
+doppler_tracking = 2
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=511987013]
+tree_root = SubResource("AnimationNodeStateMachine_gn1nf")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=552957928]
+libraries/fallandland = ExtResource("2_4pic5")
+libraries/floating = ExtResource("3_n5gvv")
+libraries/jump = ExtResource("4_lyso1")
+libraries/run = ExtResource("5_bdigk")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1894341243]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.0874593, -5.793815)
+light_energy = 3.0
+spot_range = 20.713678
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2003375430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6682935, 0.18136644)
+omni_range = 0.98299736

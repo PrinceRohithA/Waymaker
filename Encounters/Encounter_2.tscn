@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cd61hcw4ea3tr"]
+
+[ext_resource type="Script" uid="uid://di0xsve48oc67" path="res://Encounters/encounter_2.gd" id="1_b8nty"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(20, 0.5, 5)
+
+[node name="Encounter_2" type="Node3D" unique_id=1228988738]
+script = ExtResource("1_b8nty")
+
+[node name="DeathZone" type="Area3D" parent="." unique_id=305132417]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeathZone" unique_id=1073211365]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
